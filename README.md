@@ -2,7 +2,6 @@
 
 TrustVault is a security-first confidential document-sharing web application engineered around zero-trust server-side authorization, private object storage, immediate permission revocation, and a tamper-evident SHA-256 audit log chain.
 
-- **Live Demo:** https://trustvaultapp-6.onrender.com/
 
 ---
 
@@ -189,3 +188,6 @@ Never commit real passwords or service keys. To create demo users locally or in 
    - Set `FRONTEND_URL` on the backend to your Render Static Site HTTPS URL.
    - Set `CROSS_SITE_COOKIES=true` and `TRUST_PROXY=1` on the backend so `HttpOnly; Secure; SameSite=None` session cookies work across Render subdomains.
    - Set `VITE_API_BASE_URL` on the frontend to your Render Web Service HTTPS URL.
+
+
+- **Live Demo:** https://trustvaultapp-6.onrender.com/
