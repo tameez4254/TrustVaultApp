@@ -65,9 +65,9 @@ function loadConfig() {
     }
   }
 
-  // Parse comma-separated CORS allowlist (supports single or multiple frontend origins)
+  // Parse comma-separated CORS allowlist and strip any trailing slashes
   cfg.ALLOWED_ORIGINS = cfg.FRONTEND_URL.split(',')
-    .map((origin) => origin.trim())
+    .map((origin) => origin.trim().replace(/\/+$/, ''))
     .filter(Boolean);
 
   return cfg;
