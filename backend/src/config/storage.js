@@ -1,4 +1,5 @@
 const { createClient } = require('@supabase/supabase-js');
+const WebSocket = require('ws');
 
 /**
  * Storage abstraction:
@@ -12,6 +13,7 @@ let storageDriver = null;
 function createSupabaseStorageDriver(config) {
   const supabase = createClient(config.SUPABASE_URL, config.SUPABASE_SERVICE_ROLE_KEY, {
     auth: { persistSession: false, autoRefreshToken: false },
+    realtime: { transport: WebSocket },
   });
   const bucket = config.SUPABASE_STORAGE_BUCKET;
 

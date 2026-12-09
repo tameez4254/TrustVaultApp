@@ -50,3 +50,10 @@ An honest chronological record of AI assistance, observations, issues identified
 - **Prompt / Goal**: Prepare and verify deployment for Render and Supabase.
 - **AI Action**: Created `render.yaml`, `.env.example`, `backend/.env.example`, `frontend/.env.example`, `GET /api/health`, and `npm run migrate`.
 - **Identified Limitation**: Live provisioning on Supabase, Render, and pushing to a private GitHub repository require user-owned account credentials and tokens that are not present in this local workspace. Documented exact deployment steps in `README.md` and `SECURITY_TEST_REPORT.md` without fabricating live URLs or credentials.
+
+## Entry 8 — Node.js 20 WebSocket Error in `@supabase/supabase-js` (2026-12-09)
+- **Prompt / Goal**: Start the backend development server (`npm run dev`) connected to live Supabase.
+- **AI Action**: Previously initialized `createClient(...)` in `backend/src/config/storage.js` without specifying a WebSocket transport.
+- **Identified Issue**: Running on Node.js 20.19.4 crashed at startup with `Error: Node.js 20 detected without native WebSocket support` inside `@supabase/realtime-js`.
+- **Correction**: Installed `ws` in `backend/` and passed `realtime: { transport: WebSocket }` to `createClient(...)` in `backend/src/config/storage.js`.
+- **Verification**: Verified `initStorage(...)` initializes cleanly on Node 20 without throwing, and re-ran `npm test` (`16 passed`).
