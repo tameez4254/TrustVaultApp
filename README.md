@@ -2,6 +2,8 @@
 
 TrustVault is a security-first confidential document-sharing web application engineered around zero-trust server-side authorization, private object storage, immediate permission revocation, and a tamper-evident SHA-256 audit log chain.
 
+- **Live Demo:** https://trustvaultapp-6.onrender.com/
+
 ---
 
 ## Problem Statement
